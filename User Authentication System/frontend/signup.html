@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-container">
+    <h2>🎉 Sign Up</h2>
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+    <input id="password" placeholder="Password" type="password">
+    <button onclick="signup()">Sign Up</button>
+    <p id="msg"></p>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </div>
+
+  <script>
+    async function signup(){
+      const res = await fetch('http://localhost:5000/api/auth/signup',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          name:document.getElementById('name').value,
+          email:document.getElementById('email').value,
+          password:document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      document.getElementById('msg').innerText = data.msg;
+      document.getElementById('msg').style.color = data.msg.includes("successful") ? "green" : "red";
+    }
+  </script>
+</body>
+</html>
